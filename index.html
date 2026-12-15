@@ -15,6 +15,7 @@
         <button class="nav-link active" data-view="home"><span>⌂</span> Inicio</button>
         <button class="nav-link" data-view="search"><span>⌕</span> Buscar</button>
         <button class="nav-link" data-view="library"><span>▤</span> Tu biblioteca</button>
+        <button class="nav-link" data-view="explore"><span>✦</span> Explorar</button>
       </nav>
       <div class="library-heading"><span>Tu música</span><button id="newPlaylist" title="Crear playlist">＋</button></div>
       <div id="playlistList" class="playlist-list">
@@ -58,6 +59,25 @@
         <div id="searchResults" class="track-list"><div class="empty-state"><span>⌕</span><b>Buscá en tu biblioteca</b><small>También podés pegar un enlace de YouTube desde “Música online”.</small></div></div>
       </section>
 
+      <section class="content hidden" id="exploreView">
+        <p class="eyebrow">DESCUBRÍ MÁS SONIDOS</p><h1 class="page-title">Explorar música</h1>
+        <div class="explore-search"><input id="onlineSearchInput" placeholder="Buscá canciones, artistas o álbumes..." autocomplete="off"><select id="musicPlatform" aria-label="Plataforma"><option value="ytmusic">YouTube Music</option><option value="youtube">YouTube</option><option value="soundcloud">SoundCloud</option><option value="spotify">Spotify</option><option value="bandcamp">Bandcamp</option><option value="deezer">Deezer</option><option value="apple">Apple Music</option><option value="audiomack">Audiomack</option></select><button class="primary-button" id="onlineSearchButton">Buscar</button></div>
+        <p class="explore-note">Las búsquedas se abren en la plataforma elegida. LUCXITY no descarga música ni necesita tu contraseña.</p>
+        <div class="section-heading"><div><p class="eyebrow">ELEGÍ UN ESTILO</p><h2>Géneros</h2></div></div>
+        <div class="genre-grid">
+          <button class="genre-card genre-rap" data-genre="rap argentino">Rap argentino</button><button class="genre-card genre-trap" data-genre="trap argentino">Trap</button><button class="genre-card genre-cumbia" data-genre="cumbia argentina">Cumbia</button><button class="genre-card genre-rock" data-genre="rock argentino">Rock</button><button class="genre-card genre-reggaeton" data-genre="reggaeton hits">Reggaetón</button><button class="genre-card genre-electro" data-genre="electronic music">Electrónica</button><button class="genre-card genre-pop" data-genre="latin pop">Pop latino</button><button class="genre-card genre-oldschool" data-genre="old school hip hop">Hip-hop</button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">MÁS PLATAFORMAS</p><h2>Escuchá donde quieras</h2></div></div>
+        <div class="platform-grid">
+          <a class="platform-card" href="https://music.youtube.com/" target="_blank" rel="noopener noreferrer"><b>YouTube Music</b><small>Música y videoclips</small></a>
+          <a class="platform-card" href="https://soundcloud.com/" target="_blank" rel="noopener noreferrer"><b>SoundCloud</b><small>Artistas y mixes</small></a>
+          <a class="platform-card" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer"><b>Spotify</b><small>Álbumes y playlists</small></a>
+          <a class="platform-card" href="https://bandcamp.com/" target="_blank" rel="noopener noreferrer"><b>Bandcamp</b><small>Música independiente</small></a>
+          <a class="platform-card" href="https://www.deezer.com/" target="_blank" rel="noopener noreferrer"><b>Deezer</b><small>Catálogo musical</small></a>
+          <a class="platform-card" href="https://music.apple.com/" target="_blank" rel="noopener noreferrer"><b>Apple Music</b><small>Catálogo y radios</small></a>
+        </div>
+      </section>
+
       <section class="content hidden" id="libraryView">
         <p class="eyebrow">TODO LO QUE GUARDÁS</p><h1 class="page-title">Tu biblioteca</h1>
         <div class="library-tabs"><button class="tab active" data-library="all">Todo</button><button class="tab" data-library="favorites">Favoritos</button></div>
@@ -85,11 +105,11 @@
   <input id="fileInput" type="file" accept="audio/*" multiple hidden>
   <dialog id="onlineDialog">
     <form method="dialog" class="dialog-close"><button aria-label="Cerrar">×</button></form>
-    <p class="eyebrow">REPRODUCTOR ONLINE</p><h2>Abrir música desde YouTube</h2>
-    <p class="dialog-copy">Pegá el enlace de un video o de una canción disponible para insertar. LUCXITY lo reproducirá mediante el reproductor oficial de YouTube.</p>
+    <p class="eyebrow">REPRODUCTOR ONLINE</p><h2>Abrir un video de YouTube</h2>
+    <p class="dialog-copy">Pegá el enlace de un video público que permita reproducción insertada. Para buscar en el catálogo de YouTube Music, usá la sección Explorar.</p>
     <input id="youtubeUrl" class="dialog-input" placeholder="https://www.youtube.com/watch?v=...">
     <div class="dialog-actions"><button class="secondary-button" id="cancelOnline">Cancelar</button><button class="primary-button" id="loadOnline">Reproducir</button></div>
-    <small class="fine-print">La reproducción depende de la disponibilidad y las reglas de YouTube. No descarga ni copia el audio.</small>
+    <small class="fine-print">Algunos videos bloquean la reproducción insertada. En ese caso, abrilos directamente en YouTube. No se descarga ni copia el audio.</small>
   </dialog>
   <script src="script.js"></script>
 </body>
