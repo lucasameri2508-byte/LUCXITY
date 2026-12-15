@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>LUCXITY — Tu música</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LUCXITY inicio"><span class="brand-mark">L</span><span>LUCXITY</span></a>
+      <nav class="main-nav">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-view="search"><span>⌕</span> Buscar</button>
+        <button class="nav-link" data-view="library"><span>▤</span> Tu biblioteca</button>
+      </nav>
+      <div class="library-heading"><span>Tu música</span><button id="newPlaylist" title="Crear playlist">＋</button></div>
+      <div id="playlistList" class="playlist-list">
+        <button class="playlist-link" data-playlist="Favoritos">♥ Favoritos</button>
+      </div>
+      <div class="sidebar-bottom">Hecho para escuchar a tu manera.<br><b>LU C X</b></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="history-buttons"><button aria-label="Atrás">‹</button><button aria-label="Adelante">›</button></div>
+        <div class="top-actions">
+          <button class="pill-button" id="addMusic">＋ Añadir música</button>
+          <button class="avatar" title="Perfil">L</button>
+        </div>
+      </header>
+
+      <section class="content" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">TU MUNDO. TU SONIDO.</p>
+            <h1>La música<br><span>no se detiene.</span></h1>
+            <p class="hero-subtitle">Tu espacio para descubrir, guardar y reproducir música.</p>
+            <button class="primary-button" id="heroAdd">＋ Agregar canciones</button>
+          </div>
+          <div class="hero-art"><div class="disc"><div class="disc-hole"></div></div><span class="art-label">LUCX<br>BEATS</span></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">A UN CLIC</p><h2>Tu música</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card favorites-card" data-playlist="Favoritos"><span class="quick-icon">♥</span><b>Favoritos</b><small>Tus canciones guardadas</small></button>
+          <button class="quick-card upload-card" id="quickAdd"><span class="quick-icon">＋</span><b>Tu colección</b><small>Importá archivos de audio</small></button>
+          <button class="quick-card online-card" id="onlineCard"><span class="quick-icon">↗</span><b>Música online</b><small>Reproducí desde un enlace</small></button>
+        </div>
+        <div class="section-heading tracks-heading"><div><p class="eyebrow">RECIÉN AGREGADAS</p><h2>Tus canciones</h2></div><button class="text-button" data-view="library">Ver biblioteca</button></div>
+        <div id="recentTracks" class="track-list"><div class="empty-state"><span>♫</span><b>Tu biblioteca está esperando.</b><small>Agregá archivos MP3, WAV, OGG o M4A para empezar.</small></div></div>
+      </section>
+
+      <section class="content hidden" id="searchView">
+        <p class="eyebrow">ENCONTRÁ TU SONIDO</p><h1 class="page-title">Buscar</h1>
+        <div class="search-box"><span>⌕</span><input id="searchInput" placeholder="¿Qué querés escuchar?" autocomplete="off"></div>
+        <div id="searchResults" class="track-list"><div class="empty-state"><span>⌕</span><b>Buscá en tu biblioteca</b><small>También podés pegar un enlace de YouTube desde “Música online”.</small></div></div>
+      </section>
+
+      <section class="content hidden" id="libraryView">
+        <p class="eyebrow">TODO LO QUE GUARDÁS</p><h1 class="page-title">Tu biblioteca</h1>
+        <div class="library-tabs"><button class="tab active" data-library="all">Todo</button><button class="tab" data-library="favorites">Favoritos</button></div>
+        <div id="libraryTracks" class="track-list"></div>
+      </section>
+
+      <section class="content hidden" id="playlistView">
+        <p class="eyebrow">TU PLAYLIST</p><h1 class="page-title" id="playlistTitle">Favoritos</h1>
+        <div id="playlistTracks" class="track-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="player">
+    <div class="now-playing"><div class="mini-cover" id="nowCover">♫</div><div class="now-meta"><b id="nowTitle">Elegí una canción</b><small id="nowArtist">LUCXITY PLAYER</small></div><button id="likeCurrent" class="like-button" title="Agregar a favoritos">♡</button></div>
+    <div class="player-center">
+      <div class="player-controls"><button id="prevTrack" title="Anterior">|‹</button><button id="playPause" class="play-button" title="Reproducir">▶</button><button id="nextTrack" title="Siguiente">›|</button></div>
+      <div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+    </div>
+    <div class="player-extra"><span>♪</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+    <audio id="audio"></audio>
+    <div id="youtubeHost" class="youtube-host"></div>
+  </footer>
+
+  <input id="fileInput" type="file" accept="audio/*" multiple hidden>
+  <dialog id="onlineDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Cerrar">×</button></form>
+    <p class="eyebrow">REPRODUCTOR ONLINE</p><h2>Abrir música desde YouTube</h2>
+    <p class="dialog-copy">Pegá el enlace de un video o de una canción disponible para insertar. LUCXITY lo reproducirá mediante el reproductor oficial de YouTube.</p>
+    <input id="youtubeUrl" class="dialog-input" placeholder="https://www.youtube.com/watch?v=...">
+    <div class="dialog-actions"><button class="secondary-button" id="cancelOnline">Cancelar</button><button class="primary-button" id="loadOnline">Reproducir</button></div>
+    <small class="fine-print">La reproducción depende de la disponibilidad y las reglas de YouTube. No descarga ni copia el audio.</small>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
